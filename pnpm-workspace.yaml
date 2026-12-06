@@ -48,6 +48,12 @@ minimumReleaseAgeExclude:
   - dompurify@3.4.17
   - vite@7.3.7
   - vitest@4.1.12
+  # 2026-12-06 round.
+  - next@15.5.29
+  - cross-spawn@7.1.1
+  - dompurify@3.5.0
+  - glob@14.0.6
+  - minimatch@11.0.8
 
 # Force patched versions of transitive deps flagged by `pnpm audit`. Every entry
 # here is TRANSITIVE — none of these are direct dependencies, so an override is
@@ -83,13 +89,16 @@ minimumReleaseAgeExclude:
 #   fix GHSA-3g3m-2fjr-6pw4 and GHSA-g3hv-75wg-m249; serwist only calls
 #   globSync(pattern, { cwd, follow, ignore }), unchanged in 14. minimatch 3.x
 #   (eslint) is outside the advisory's >=7 range, whatever the dashboard says.
+#   2026-12: raised to glob 14.0.6 / minimatch 11.0.8 for the follow-up ReDoS fixes.
+# cross-spawn: @react-three/drei -> cross-env pins 7.0.x; 7.1.1 fixes the
+#   Windows command/argument-injection advisories (no API change).
 #
 # Each entry pins the LOWEST safe release rather than the newest, so the blast
 # radius stays small.
 overrides:
   esbuild: "^0.28.1"
   postcss: "^8.5.15"
-  dompurify: "^3.4.17"
+  dompurify: "^3.5.0"
   brace-expansion@<1.1.21: ^1.1.21
   brace-expansion@>=2.0.0 <2.1.4: ^2.1.4
   brace-expansion@>=3.0.0 <3.0.6: ^3.0.6
@@ -101,8 +110,9 @@ overrides:
   svgo@>=3.0.0 <3.3.5: ^3.3.5
   undici@>=7.0.0 <7.30.1: ^7.30.1
   zod@>=4.0.0 <4.6.6: ^4.6.6
-  glob@>=9.0.0 <14.0.2: ^14.0.2
-  minimatch@>=7.0.0 <11.0.1: ^11.0.1
+  glob@>=9.0.0 <14.0.6: ^14.0.6
+  minimatch@>=7.0.0 <11.0.8: ^11.0.8
+  cross-spawn@>=7.0.0 <7.1.1: ^7.1.1
   browserslist@<4.28.7: ^4.28.7
   baseline-browser-mapping@>=2.0.0 <2.11.0: ^2.11.0
   fflate@>=0.6.0 <0.6.11: ^0.6.11
