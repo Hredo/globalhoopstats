@@ -54,6 +54,11 @@ minimumReleaseAgeExclude:
   - dompurify@3.5.0
   - glob@14.0.6
   - minimatch@11.0.8
+  # 2026-12-06 hPanel round (advisories newer than pnpm audit's feed).
+  - mysql2@3.26.0
+  - nodemailer@10.6.3
+  - undici@7.30.4
+  - flatted@3.6.1
 
 # Force patched versions of transitive deps flagged by `pnpm audit`. Every entry
 # here is TRANSITIVE — none of these are direct dependencies, so an override is
@@ -68,6 +73,8 @@ minimumReleaseAgeExclude:
 #   to the patch for its own major.
 # undici: only reachable via jsdom → vitest, i.e. the test runner. Kept on 7.x
 #   because that is the major jsdom expects.
+# flatted: eslint → file-entry-cache → flat-cache (lint only); 3.6.1 fixes
+#   the parse() recursion/crash DoS advisories.
 # zod: direct dep, but @serwist/build (dev, service-worker build) pins its own
 #   4.4.1 copy; the override moves that one to the 4.6.6 memory-exhaustion fix.
 # brace-expansion: 1.1.21 / 5.0.12 carry the 2026-10 stack-exhaustion fixes on
@@ -108,7 +115,8 @@ overrides:
   nanoid@>=4.0.0 <5.1.16: ^5.1.16
   sharp@<0.35.5: ^0.35.5
   svgo@>=3.0.0 <3.3.5: ^3.3.5
-  undici@>=7.0.0 <7.30.1: ^7.30.1
+  undici@>=7.0.0 <7.30.4: ^7.30.4
+  flatted@<3.6.1: ^3.6.1
   zod@>=4.0.0 <4.6.6: ^4.6.6
   glob@>=9.0.0 <14.0.6: ^14.0.6
   minimatch@>=7.0.0 <11.0.8: ^11.0.8
