@@ -59,6 +59,11 @@ minimumReleaseAgeExclude:
   - nodemailer@10.6.3
   - undici@7.30.4
   - flatted@3.6.1
+  # 2026-12-13 hPanel round (advisories of 2026-12-06..10, not yet in pnpm audit).
+  - mysql2@3.26.6
+  - nodemailer@10.6.6
+  - vite@7.3.8
+  - js-yaml@4.3.3
 
 # Force patched versions of transitive deps flagged by `pnpm audit`. Every entry
 # here is TRANSITIVE — none of these are direct dependencies, so an override is
@@ -110,7 +115,7 @@ overrides:
   brace-expansion@>=2.0.0 <2.1.4: ^2.1.4
   brace-expansion@>=3.0.0 <3.0.6: ^3.0.6
   brace-expansion@>=4.0.0 <5.0.12: ^5.0.12
-  js-yaml@>=4.0.0 <4.3.2: ^4.3.2
+  js-yaml@>=4.0.0 <4.3.3: ^4.3.3
   nanoid@<3.3.18: ^3.3.18
   nanoid@>=4.0.0 <5.1.16: ^5.1.16
   sharp@<0.35.5: ^0.35.5
