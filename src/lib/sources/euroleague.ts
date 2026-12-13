@@ -7,7 +7,7 @@ import {
   type SourceTeamStats,
   SOURCE_META,
 } from "@/lib/sources/types"
-import { fetchJson } from "@/lib/sources/fetcher"
+import { fetchJson, fetchJsonIfPublished } from "@/lib/sources/fetcher"
 import {
   classifyShotZone,
   ShotZoneTally,
@@ -316,7 +316,10 @@ export function buildEuroleagueTeamStats(
   })
 }
 
-/** The latest regular-season round that has already tipped off, if any. */
+/**
+ * The latest round whose week has begun, if any. The feed dates a round from
+ * 00:00 on its first day, so this can be a round with no game played yet.
+ */
 export function currentEuroleagueRound(
   rounds: ApiRound[],
   now = new Date(),
@@ -493,10 +496,18 @@ export const euroleagueAdapter: SourceAdapter = {
     ).data
     const round = currentEuroleagueRound(rounds)
     if (round === null) return []
-    const [standings, totals, opponents] = await Promise.all([
-      fetchJson<{ teams: ApiStandingRow[] }>(
-        `${V3}/seasons/${SEASON}/rounds/${round}/basicstandings`,
-      ),
+    // A round "starts" at 00:00 on the Monday of its week, but its standings
+    // are a 404 until its first game is played. That 404 used to abort the
+    // whole league sync every round week; the previous round's table is the
+    // current one until then.
+    let standings: { teams: ApiStandingRow[] } | null = null
+    for (let r = round; r >= Math.max(1, round - 1) && !standings; r--) {
+      standings = await fetchJsonIfPublished<{ teams: ApiStandingRow[] }>(
+        `${V3}/seasons/${SEASON}/rounds/${r}/basicstandings`,
+      )
+    }
+    if (!standings) return []
+    const [totals, opponents] = await Promise.all([
       fetchJson<{ teams: ApiTeamStatLine[] }>(
         `${v3Stats("teams/traditional")}&limit=100`,
       ),

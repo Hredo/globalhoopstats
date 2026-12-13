@@ -241,6 +241,19 @@ export async function fetchTextIfPublished(
   }
 }
 
+/** `fetchJson` with the 404 rule of `fetchTextIfPublished`. */
+export async function fetchJsonIfPublished<T>(
+  url: string,
+  init: FetchInit = {},
+): Promise<T | null> {
+  try {
+    return await fetchJson<T>(url, init)
+  } catch (err) {
+    if (err instanceof FetchError && err.status === 404) return null
+    throw err
+  }
+}
+
 /** Polite fetch that parses the response body as JSON. */
 export async function fetchJson<T>(
   url: string,
